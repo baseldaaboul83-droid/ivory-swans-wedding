@@ -123,10 +123,16 @@ button { font-family: inherit; }
   justify-content: center;
   padding: 24px 16px;
   overflow: hidden;
+
+  /* إبراز الحمامتين في صورة الخلفية */
   background:
-    linear-gradient(rgba(250,246,236,.79),rgba(250,246,236,.91)),
+    linear-gradient(
+      rgba(250,246,236,.43),
+      rgba(250,246,236,.60)
+    ),
     url("165E8295-2F47-4332-8ABB-58A89965251B.png")
     center / cover no-repeat;
+
   transition: opacity 1.5s ease,visibility 1.5s ease;
 }
 
@@ -138,6 +144,19 @@ button { font-family: inherit; }
   outline: 1px solid rgba(189,154,91,.3);
   outline-offset: 5px;
   pointer-events: none;
+}
+
+#opening::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 35%,
+      rgba(246,238,222,.20) 100%
+    );
 }
 
 .opening-content {
@@ -153,6 +172,7 @@ button { font-family: inherit; }
   letter-spacing: 2px;
   margin-bottom: 27px;
   line-height: 2;
+  text-shadow: 0 1px 8px rgba(255,255,255,.8);
 }
 
 .opening-names {
@@ -161,12 +181,14 @@ button { font-family: inherit; }
   color: var(--gold-dark);
   margin-top: 25px;
   line-height: 1.9;
+  text-shadow: 0 1px 8px rgba(255,255,255,.8);
 }
 
 .opening-subtitle {
   font-size: 15px;
   color: var(--muted);
   margin: 8px 0 24px;
+  text-shadow: 0 1px 8px rgba(255,255,255,.8);
 }
 
 @keyframes openingAppear {
@@ -223,6 +245,8 @@ button { font-family: inherit; }
   border-bottom: 1px solid #c8aa75;
 }
 
+/* غطاء الظرف */
+
 .envelope-flap {
   position: absolute;
   top: 0;
@@ -233,39 +257,41 @@ button { font-family: inherit; }
   background: linear-gradient(135deg,#fffaf0,#e9d5b1);
   clip-path: polygon(0 0,100% 0,50% 100%);
   transform-origin: top center;
-  transition: transform 1.3s cubic-bezier(.6,0,.2,1);
+  transition: transform 1.5s cubic-bezier(.6,0,.2,1);
 }
 
-.envelope-card {
+/* الأحرف الذهبية على واجهة الظرف */
+
+.envelope-names {
   position: absolute;
-  left: 7%;
-  top: 12px;
-  width: 86%;
-  height: 170px;
-  z-index: 2;
-  background: var(--paper);
-  border: 1px solid var(--gold);
-  padding: 13px;
-  transition: transform 2s cubic-bezier(.2,.7,.2,1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold-dark);
-  box-shadow: inset 0 0 18px rgba(189,154,91,.12);
-}
-
-.envelope-card::before {
-  content: "✧  دعوة خطوبة  ✧";
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-
-.envelope-card::after {
-  content: "باسل ♥ لين";
-  font-size: 20px;
+  z-index: 6;
+  top: 137px;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%,-50%) scale(.92);
+  direction: ltr;
+  color: #9d7940;
+  font-family: Georgia,"Times New Roman",serif;
+  font-size: 32px;
+  letter-spacing: 3px;
   font-weight: bold;
+  opacity: 0;
+  text-shadow:
+    0 1px 0 #fff4dc,
+    0 2px 3px rgba(128,96,46,.25),
+    0 0 12px rgba(230,209,164,.7);
+  transition:
+    opacity 1.2s ease,
+    transform 1.4s cubic-bezier(.2,.7,.2,1);
 }
+
+#opening.opening-active .envelope-names {
+  opacity: 1;
+  transform: translate(-50%,-50%) scale(1);
+  transition-delay: .65s;
+}
+
+/* ختم الشمع */
 
 .wax-seal {
   position: absolute;
@@ -288,7 +314,7 @@ button { font-family: inherit; }
   font-family: Georgia,serif;
   font-size: 25px;
   direction: ltr;
-  transition: opacity .5s,transform .7s;
+  transition: opacity .8s ease,transform .9s ease;
 }
 
 #opening.opening-active .envelope-flap {
@@ -296,15 +322,12 @@ button { font-family: inherit; }
   z-index: 1;
 }
 
-#opening.opening-active .envelope-card {
-  transform: translateY(-155px) scale(1.06);
-  z-index: 6;
-}
-
 #opening.opening-active .wax-seal {
   opacity: 0;
   transform: translateX(-50%) scale(1.7) rotate(25deg);
 }
+
+/* زر فتح الظرف */
 
 .open-button {
   display: inline-block;
@@ -327,6 +350,81 @@ button { font-family: inherit; }
 .open-button:disabled {
   opacity: .65;
   cursor: default;
+}
+
+/* ومضة الضوء الذهبي الشاملة */
+
+#goldenFlash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(255,255,255,.98) 0%,
+      rgba(255,247,222,.94) 24%,
+      rgba(239,211,158,.78) 48%,
+      rgba(189,154,91,.36) 75%,
+      rgba(255,255,255,.12) 100%
+    );
+}
+
+#goldenFlash.active {
+  visibility: visible;
+  animation: goldenLightReveal 2.7s ease-in-out forwards;
+}
+
+@keyframes goldenLightReveal {
+  0% {
+    opacity: 0;
+    transform: scale(.65);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  48% {
+    opacity: .95;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+    visibility: hidden;
+  }
+}
+
+/* جسيمات الضوء الذهبية */
+
+.gold-particle {
+  position: absolute;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  left: var(--particle-left);
+  top: var(--particle-top);
+  border-radius: 50%;
+  background: #fff8dc;
+  box-shadow:
+    0 0 7px 2px rgba(255,239,190,.9),
+    0 0 18px 5px rgba(205,165,91,.55);
+  opacity: 0;
+  animation: goldParticle 2.3s ease-out forwards;
+  animation-delay: var(--particle-delay);
+}
+
+@keyframes goldParticle {
+  0% {
+    opacity: 0;
+    transform: scale(.2) translateY(15px);
+  }
+  25% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) translateY(-65px);
+  }
 }
 
 /* البتلات */
@@ -709,14 +807,7 @@ button { font-family: inherit; }
   margin-bottom: 5px;
 }
 
-/* الخاتمة والعد التنازلي */
-
-.closing {
-  color: var(--gold-dark);
-  font-size: 19px;
-  line-height: 2.2;
-  margin: 24px auto 10px;
-}
+/* العد التنازلي */
 
 .countdown-title {
   color: var(--gold-dark);
@@ -761,10 +852,21 @@ button { font-family: inherit; }
 
 .time-box small { font-size: 12px; }
 
+/* خاتمة الدعوة */
+
+.closing {
+  color: var(--gold-dark);
+  font-family: "Traditional Arabic","Amiri",Tahoma,serif;
+  font-size: 24px;
+  line-height: 2.1;
+  margin: 28px auto 12px;
+}
+
 .footer {
   color: var(--gold-dark);
-  font-size: 22px;
-  margin: 17px auto;
+  font-family: "Traditional Arabic","Amiri",Tahoma,serif;
+  font-size: 25px;
+  margin: 12px auto;
 }
 
 .footer-ornament {
@@ -840,6 +942,10 @@ button { font-family: inherit; }
   .time-box { min-width: 62px; }
   .corner { font-size: 34px; }
   .floral-corner { font-size: 53px; }
+  .opening-caption { font-size: 15px; }
+  .opening-names { font-size: 22px; }
+  .envelope-names { font-size: 29px; }
+  .closing { font-size: 22px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -860,6 +966,9 @@ button { font-family: inherit; }
   <source src="Wedding day. Ave Maria and Azan.m4a" type="audio/mp4">
 </audio>
 
+<!-- طبقة الوميض الذهبي -->
+<div id="goldenFlash" aria-hidden="true"></div>
+
 <!-- شاشة الظرف -->
 
 <section id="opening">
@@ -867,12 +976,6 @@ button { font-family: inherit; }
   <div class="petals" id="openingPetals"></div>
 
   <div class="opening-content">
-
-    <div class="monogram">
-      <span class="letter letter-b">B</span>
-      <span class="letter letter-l">L</span>
-      <span class="amp">&amp;</span>
-    </div>
 
     <p class="opening-caption">
       بكل الحب والفرح<br>
@@ -882,10 +985,15 @@ button { font-family: inherit; }
     <div class="envelope-wrap">
 
       <div class="envelope">
-        <div class="envelope-card"></div>
+
         <div class="envelope-front"></div>
+
         <div class="envelope-flap"></div>
+
+        <div class="envelope-names">B &amp; L</div>
+
         <div class="wax-seal">B&amp;L</div>
+
       </div>
 
     </div>
@@ -1034,16 +1142,6 @@ button { font-family: inherit; }
       ❧ ✧ ❧
     </div>
 
-    <!-- الخاتمة -->
-    <div class="closing reveal">
-      وجودكم بيننا أجمل هدية<br>
-      وبكم تكتمل فرحتنا
-    </div>
-
-    <div class="footer reveal">
-      باسل &amp; لين
-    </div>
-
     <!-- العد التنازلي -->
     <h2 class="countdown-title reveal">
       بقي على فرحتنا
@@ -1073,7 +1171,23 @@ button { font-family: inherit; }
 
     </div>
 
-    <div class="footer-ornament">✧ ❖ ✧</div>
+    <div class="floral-divider reveal">
+      ❧ ✧ ❧
+    </div>
+
+    <!-- الخاتمة المعتمدة -->
+    <div class="closing reveal">
+      بحضوركم اكتمل الفرح،<br>
+      ولكم من القلب خالص الامتنان.
+    </div>
+
+    <div class="footer reveal">
+      باسل &amp; لين
+    </div>
+
+    <div class="footer-ornament reveal">
+      ✧ ❖ ✧
+    </div>
 
   </article>
 </main>
@@ -1108,6 +1222,41 @@ function createPetals(id,count) {
 
 createPetals("openingPetals",18);
 createPetals("cardPetals",10);
+
+/* إنشاء جسيمات اللمعان الذهبي */
+
+function createGoldParticles() {
+  const flash = document.getElementById("goldenFlash");
+
+  for (let i=0;i<32;i++) {
+    const particle = document.createElement("span");
+    particle.className = "gold-particle";
+
+    particle.style.setProperty(
+      "--particle-left",
+      (Math.random()*100)+"%"
+    );
+
+    particle.style.setProperty(
+      "--particle-top",
+      (Math.random()*100)+"%"
+    );
+
+    particle.style.setProperty(
+      "--particle-size",
+      (2+Math.random()*4)+"px"
+    );
+
+    particle.style.setProperty(
+      "--particle-delay",
+      (Math.random()*.8)+"s"
+    );
+
+    flash.appendChild(particle);
+  }
+}
+
+createGoldParticles();
 
 /* ظهور العناصر عند التمرير */
 
@@ -1151,7 +1300,7 @@ function toggleMusic() {
   }
 }
 
-/* فتح الظرف */
+/* فتح الظرف والانتقال إلى الدعوة */
 
 function openInvitation() {
   if (invitationStarted) return;
@@ -1162,6 +1311,7 @@ function openInvitation() {
 
   const opening = document.getElementById("opening");
   const invitation = document.getElementById("invitation");
+  const goldenFlash = document.getElementById("goldenFlash");
 
   music.volume = 0.8;
   music.loop = true;
@@ -1170,8 +1320,17 @@ function openInvitation() {
 
   musicControl.style.display = "block";
 
+  /* فتح الظرف */
   opening.classList.add("opening-active");
 
+  /* انتشار الضوء الذهبي بعد بداية فتح الظرف */
+  setTimeout(() => {
+    goldenFlash.classList.remove("active");
+    void goldenFlash.offsetWidth;
+    goldenFlash.classList.add("active");
+  },650);
+
+  /* الانتقال إلى بطاقة الدعوة */
   setTimeout(() => {
     opening.style.opacity = "0";
     opening.style.visibility = "hidden";
@@ -1198,8 +1357,6 @@ function openInvitation() {
 
 const eventDate =
   new Date("2026-12-09T14:00:00+03:00").getTime();
-
-const previousValues = {};
 
 function setCountdownValue(id,value) {
   const element = document.getElementById(id);
