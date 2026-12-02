@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,15 +8,27 @@
 <style>
 * { box-sizing: border-box; }
 
+:root {
+  --gold: #b18a4a;
+  --gold-light: #e8d5a9;
+  --gold-dark: #80602e;
+  --ivory: #fffdf7;
+  --cream: #f7f0e2;
+  --brown: #70552f;
+}
+
 body {
   margin: 0;
   font-family: Tahoma, Arial, sans-serif;
   text-align: center;
-  background: #fffaf0;
-  color: #72502d;
+  color: var(--brown);
+  background: var(--ivory);
 }
 
-/* المشهد الافتتاحي */
+/* =========================
+   الافتتاحية الملكية
+========================= */
+
 #intro {
   position: fixed;
   inset: 0;
@@ -26,97 +37,251 @@ body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  padding: 25px;
+  padding: 25px 18px;
+  overflow: hidden;
   background:
-    linear-gradient(rgba(20,25,35,.22),rgba(20,25,35,.42)),
+    linear-gradient(
+      135deg,
+      rgba(255,253,247,.88),
+      rgba(245,232,205,.88)
+    ),
     url("165E8295-2F47-4332-8ABB-58A89965251B.png")
     center / cover no-repeat;
-  transition: opacity 1.5s;
+  transition: opacity 1.5s ease;
+}
+
+/* إطار ذهبي مزدوج */
+#intro::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(177,138,74,.45);
+  outline-offset: 6px;
+  pointer-events: none;
+}
+
+#intro::after {
+  content: "✧";
+  position: absolute;
+  top: 35px;
+  color: var(--gold);
+  font-size: 30px;
+  text-shadow: 0 0 15px rgba(177,138,74,.4);
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  padding: 35px 15px;
+  animation: royalAppear 2s ease both;
+}
+
+@keyframes royalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.monogram {
+  width: 116px;
+  height: 116px;
+  margin: 0 auto 25px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(177,138,74,.4);
+  outline-offset: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-dark);
+  font-family: Georgia, serif;
+  font-size: 43px;
+  letter-spacing: -8px;
+  padding-right: 8px;
+  background: rgba(255,255,255,.35);
+  box-shadow: 0 5px 30px rgba(128,96,46,.09);
+}
+
+.monogram span {
+  font-size: 22px;
+  margin: 0 3px;
+  color: #c7a66b;
+}
+
+.intro-kicker {
+  color: var(--gold-dark);
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin: 0 0 16px;
 }
 
 .intro-message {
-  color: white;
-  font-size: 25px;
+  color: #78603b;
+  font-size: 21px;
   line-height: 2;
-  text-shadow: 0 2px 12px rgba(0,0,0,.65);
   margin: 0;
 }
 
 .intro-names {
-  color: #f4dfb2;
-  font-size: 31px;
+  color: #80602e;
+  font-size: 32px;
   font-weight: bold;
-  line-height: 1.8;
-  margin: 8px 0 25px;
-  text-shadow: 0 2px 14px rgba(0,0,0,.8);
-  letter-spacing: .5px;
+  line-height: 1.9;
+  margin: 12px 0 8px;
+}
+
+.intro-ornament {
+  color: var(--gold);
+  font-size: 22px;
+  margin: 10px 0 25px;
+  letter-spacing: 7px;
 }
 
 #startButton {
-  border: 1px solid #e6d2a6;
-  background: rgba(255,250,240,.96);
-  color: #72502d;
-  border-radius: 35px;
-  padding: 15px 32px;
-  font-size: 19px;
+  position: relative;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg,#fffdf7,#eee0c0);
+  color: #795b2d;
+  border-radius: 4px;
+  padding: 16px 35px;
+  font-size: 18px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 0 5px 25px rgba(0,0,0,.2);
+  box-shadow: 0 5px 22px rgba(128,96,46,.13);
+  transition: .35s ease;
 }
 
-/* صفحة الدعوة */
+#startButton:hover {
+  background: #e9d6ad;
+  transform: translateY(-2px);
+}
+
+#startButton:disabled {
+  opacity: .7;
+  cursor: default;
+}
+
+/* =========================
+   صفحة الدعوة
+========================= */
+
 #invitation {
   display: none;
   min-height: 100vh;
-  padding: 25px 15px 45px;
-  background: radial-gradient(circle at top,#fffdf7,#f8f0df);
+  padding: 35px 15px 50px;
+  background:
+    radial-gradient(ellipse at top, #fffefa 0%, #f8f0df 75%);
   animation: appear 2s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .invitation-card {
+  position: relative;
   max-width: 600px;
   margin: auto;
-  padding: 28px 18px;
-  border: 1px solid #d6bd88;
-  border-radius: 22px;
-  background: rgba(255,255,255,.65);
-  box-shadow: 0 8px 30px rgba(120,90,40,.1);
+  padding: 42px 22px;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(177,138,74,.35);
+  outline-offset: 5px;
+  background: rgba(255,255,255,.76);
+  box-shadow:
+    0 12px 40px rgba(120,90,40,.09),
+    inset 0 0 35px rgba(226,207,166,.12);
+}
+
+/* الزخارف الذهبية في زوايا البطاقة */
+.invitation-card::before,
+.invitation-card::after {
+  position: absolute;
+  color: #c5a46b;
+  font-size: 29px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.invitation-card::before {
+  content: "❧";
+  top: 12px;
+  right: 15px;
+}
+
+.invitation-card::after {
+  content: "❧";
+  bottom: 12px;
+  left: 15px;
+  transform: rotate(180deg);
+}
+
+.card-monogram {
+  width: 66px;
+  height: 66px;
+  border: 1px solid #c4a46c;
+  border-radius: 50%;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-dark);
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: -4px;
+  padding-right: 4px;
 }
 
 .bismillah {
   font-size: 23px;
-  color: #9b7135;
-  margin-bottom: 20px;
+  color: var(--gold-dark);
+  margin-bottom: 22px;
 }
 
 .main-title {
   font-size: 30px;
-  color: #9b7135;
-  margin: 12px 0 20px;
+  color: var(--gold-dark);
+  margin: 15px 0 22px;
+}
+
+.title-decoration {
+  color: #c4a46c;
+  font-size: 19px;
+  letter-spacing: 5px;
+  margin-bottom: 18px;
 }
 
 .names {
   font-size: 27px;
   line-height: 2;
   font-weight: bold;
-  color: #72502d;
+  color: #75552d;
 }
 
 .heart {
-  color: #b68b52;
+  color: #b7955e;
   font-size: 25px;
 }
 
 .intro-text {
-  color: #344f68;
-  font-size: 19px;
-  line-height: 2;
-  margin: 20px 0;
+  color: #776345;
+  font-size: 18px;
+  line-height: 2.2;
+  margin: 22px 0;
 }
 
 .invitation-image {
@@ -124,60 +289,70 @@ body {
   max-width: 480px;
   height: auto;
   display: block;
-  margin: 25px auto;
-  border-radius: 16px;
-  box-shadow: 0 5px 20px rgba(0,0,0,.12);
+  margin: 28px auto;
+  border: 1px solid #d7c092;
+  padding: 5px;
+  background: #fffdf8;
+  box-shadow: 0 6px 24px rgba(128,96,46,.12);
 }
 
 .details {
-  margin: 25px 0;
-  padding: 20px 12px;
-  border-top: 1px solid #d6bd88;
-  border-bottom: 1px solid #d6bd88;
-  color: #344f68;
+  margin: 28px 0;
+  padding: 22px 12px;
+  border-top: 1px solid #d7c092;
+  border-bottom: 1px solid #d7c092;
+  color: #725a38;
   font-size: 18px;
-  line-height: 2.2;
+  line-height: 2.3;
 }
 
-.details strong { color: #9b7135; }
+.details strong {
+  color: var(--gold-dark);
+}
 
 .note {
-  margin: 25px 0;
-  padding: 16px;
-  border-radius: 15px;
-  background: #fbf1ed;
-  color: #9a493f;
+  margin: 26px 0;
+  padding: 18px 14px;
+  border: 1px solid #e6d7bd;
+  background: #fbf6ed;
+  color: #886c4c;
   font-size: 16px;
-  line-height: 2;
+  line-height: 2.1;
+}
+
+.note strong {
+  color: var(--gold-dark);
 }
 
 .closing {
-  color: #9b7135;
+  color: var(--gold-dark);
   font-size: 19px;
   line-height: 2.2;
-  margin-top: 25px;
+  margin-top: 27px;
 }
 
 .countdown-title {
-  color: #9b7135;
+  color: var(--gold-dark);
   font-size: 21px;
-  margin-top: 30px;
+  margin-top: 35px;
 }
 
 .countdown {
   display: flex;
   justify-content: center;
-  gap: 9px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin: 18px 0;
+  margin: 20px 0;
 }
 
 .time-box {
-  background: #344f68;
-  color: white;
-  border-radius: 12px;
-  padding: 12px 10px;
+  background: linear-gradient(145deg,#b99a64,#80602e);
+  color: #fffdf7;
+  border: 1px solid #d9c18e;
+  border-radius: 4px;
+  padding: 13px 10px;
   min-width: 68px;
+  box-shadow: 0 4px 12px rgba(128,96,46,.13);
 }
 
 .time-box span {
@@ -186,20 +361,30 @@ body {
   font-weight: bold;
 }
 
-.time-box small { font-size: 12px; }
+.time-box small {
+  font-size: 12px;
+}
 
 .footer {
-  color: #9b7135;
+  color: var(--gold-dark);
   margin-top: 30px;
   font-size: 17px;
 }
 
+.footer-ornament {
+  color: #c4a46c;
+  font-size: 22px;
+  margin-top: 22px;
+  letter-spacing: 5px;
+}
+
 @media(max-width:400px) {
-  .intro-message { font-size: 21px; }
-  .intro-names { font-size: 27px; }
+  .intro-message { font-size: 19px; }
+  .intro-names { font-size: 26px; }
   .names { font-size: 23px; }
   .main-title { font-size: 26px; }
   .time-box { min-width: 60px; }
+  .invitation-card { padding: 35px 15px; }
 }
 </style>
 </head>
@@ -214,29 +399,45 @@ body {
   <source src="Wedding day. Ave Maria and Azan.m4a" type="audio/mp4">
 </audio>
 
-<!-- المشهد الافتتاحي -->
+<!-- الافتتاحية الملكية -->
 <section id="intro">
 
-  <p class="intro-message">
-    بكل الحب والفرح<br>
-    ندعوكم لمشاركتنا فرحتنا
-  </p>
+  <div class="intro-content">
 
-  <div class="intro-names">
-    باسل دعبول &amp; لين عثمان
+    <div class="monogram">
+      B<span>&</span>L
+    </div>
+
+    <p class="intro-kicker">دعوة خاصة بكل الحب</p>
+
+    <p class="intro-message">
+      بكل الحب والفرح<br>
+      ندعوكم لمشاركتنا فرحتنا
+    </p>
+
+    <div class="intro-names">
+      باسل دعبول &amp; لين عثمان
+    </div>
+
+    <div class="intro-ornament">✧ ❖ ✧</div>
+
+    <button id="startButton" onclick="startInvitation()">
+      ابدأوا دعوتنا 🤍
+    </button>
+
   </div>
-
-  <button id="startButton" onclick="startInvitation()">
-    ابدأوا دعوتنا 🤍
-  </button>
 
 </section>
 
-<!-- صفحة الدعوة -->
+<!-- صفحة الدعوة الملكية -->
 <main id="invitation">
   <div class="invitation-card">
 
+    <div class="card-monogram">B&amp;L</div>
+
     <div class="bismillah">بسم الله الرحمن الرحيم</div>
+
+    <div class="title-decoration">✧ ❖ ✧</div>
 
     <h1 class="main-title">دعوة خطوبة</h1>
 
@@ -276,6 +477,8 @@ body {
     </div>
 
     <div class="footer">بكل الحب، باسل ولين 🤍</div>
+
+    <div class="footer-ornament">✧ ❖ ✧</div>
 
     <h2 class="countdown-title">بقي على فرحتنا</h2>
 
