@@ -2,409 +2,361 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>دعوة خطوبة باسل ولين 🤍</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة خطوبة باسل ولين 🤍</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #fffaf0;
-      color: #72502d;
-      text-align: center;
-    }
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  text-align: center;
+  background: #fffaf0;
+  color: #72502d;
+}
 
-    /* المشهد الافتتاحي */
-    #intro {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 25px;
-      background:
-        linear-gradient(rgba(20, 25, 35, 0.18), rgba(20, 25, 35, 0.35)),
-        url("165E8295-2F47-4332-8ABB-58A89965251B.png")
-        center center / cover no-repeat;
-      transition: opacity 1.5s ease;
-    }
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px;
+  background:
+    linear-gradient(rgba(20,25,35,.18),rgba(20,25,35,.35)),
+    url("165E8295-2F47-4332-8ABB-58A89965251B.png")
+    center / cover no-repeat;
+  transition: opacity 1.5s;
+}
 
-    #intro h1 {
-      color: white;
-      font-size: 30px;
-      line-height: 1.8;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
-      margin-bottom: 25px;
-    }
+#intro h1 {
+  color: white;
+  font-size: 29px;
+  line-height: 1.8;
+  text-shadow: 0 2px 12px #333;
+}
 
-    #startButton {
-      border: 1px solid #e6d2a6;
-      background: rgba(255, 250, 240, 0.94);
-      color: #72502d;
-      border-radius: 35px;
-      padding: 15px 32px;
-      font-size: 19px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 5px 25px rgba(0,0,0,0.2);
-    }
+#startButton {
+  border: 1px solid #e6d2a6;
+  background: #fffaf0;
+  color: #72502d;
+  border-radius: 35px;
+  padding: 15px 32px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    #startButton:active {
-      transform: scale(0.97);
-    }
+#invitation {
+  display: none;
+  min-height: 100vh;
+  padding: 25px 15px 45px;
+  background: radial-gradient(circle at top,#fffdf7,#f8f0df);
+  animation: appear 2s ease;
+}
 
-    /* صفحة الدعوة */
-    #invitation {
-      display: none;
-      min-height: 100vh;
-      padding: 25px 15px 45px;
-      background:
-        radial-gradient(circle at top, #fffdf7, #f8f0df);
-      animation: appear 2s ease;
-    }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    @keyframes appear {
-      from {
-        opacity: 0;
-        transform: translateY(15px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.invitation-card {
+  max-width: 600px;
+  margin: auto;
+  padding: 28px 18px;
+  border: 1px solid #d6bd88;
+  border-radius: 22px;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 8px 30px rgba(120,90,40,.1);
+}
 
-    .invitation-card {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 28px 18px;
-      border: 1px solid #d6bd88;
-      border-radius: 22px;
-      background: rgba(255,255,255,0.65);
-      box-shadow: 0 8px 30px rgba(120, 90, 40, 0.10);
-    }
+.bismillah {
+  font-size: 23px;
+  color: #9b7135;
+  margin-bottom: 20px;
+}
 
-    .bismillah {
-      font-size: 23px;
-      color: #9b7135;
-      margin-bottom: 20px;
-    }
+.main-title {
+  font-size: 30px;
+  color: #9b7135;
+  margin: 12px 0 20px;
+}
 
-    .main-title {
-      font-size: 30px;
-      color: #9b7135;
-      margin: 12px 0 25px;
-    }
+.names {
+  font-size: 27px;
+  line-height: 2;
+  font-weight: bold;
+  color: #72502d;
+}
 
-    .names {
-      font-size: 27px;
-      line-height: 2;
-      color: #72502d;
-      font-weight: bold;
-    }
+.heart {
+  color: #b68b52;
+  font-size: 25px;
+}
 
-    .heart {
-      color: #b68b52;
-      font-size: 25px;
-      margin: 8px 0;
-    }
+.intro-text {
+  color: #344f68;
+  font-size: 19px;
+  line-height: 2;
+  margin: 20px 0;
+}
 
-    .intro-text {
-      color: #344f68;
-      font-size: 19px;
-      line-height: 2;
-      margin: 20px 0;
-    }
+/* صورة الدعوة في الأعلى */
+.invitation-image {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  display: block;
+  margin: 25px auto;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
 
-    .details {
-      margin: 25px 0;
-      padding: 20px 12px;
-      border-top: 1px solid #d6bd88;
-      border-bottom: 1px solid #d6bd88;
-      color: #344f68;
-      font-size: 18px;
-      line-height: 2.2;
-    }
+.details {
+  margin: 25px 0;
+  padding: 20px 12px;
+  border-top: 1px solid #d6bd88;
+  border-bottom: 1px solid #d6bd88;
+  color: #344f68;
+  font-size: 18px;
+  line-height: 2.2;
+}
 
-    .details strong {
-      color: #9b7135;
-    }
+.details strong { color: #9b7135; }
 
-    .note {
-      margin: 25px 0;
-      padding: 16px;
-      border-radius: 15px;
-      background: #fbf1ed;
-      color: #9a493f;
-      font-size: 16px;
-      line-height: 2;
-    }
+.note {
+  margin: 25px 0;
+  padding: 16px;
+  border-radius: 15px;
+  background: #fbf1ed;
+  color: #9a493f;
+  font-size: 16px;
+  line-height: 2;
+}
 
-    .closing {
-      color: #9b7135;
-      font-size: 19px;
-      line-height: 2.2;
-      margin-top: 25px;
-    }
+.closing {
+  color: #9b7135;
+  font-size: 19px;
+  line-height: 2.2;
+  margin-top: 25px;
+}
 
-    /* صورة الدعوة */
-    .invitation-image {
-      width: 100%;
-      max-width: 480px;
-      height: auto;
-      display: block;
-      margin: 25px auto;
-      border-radius: 16px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.12);
-    }
+.countdown-title {
+  color: #9b7135;
+  font-size: 21px;
+  margin-top: 30px;
+}
 
-    /* العد التنازلي */
-    .countdown-title {
-      color: #9b7135;
-      font-size: 21px;
-      margin-top: 30px;
-    }
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
 
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 9px;
-      flex-wrap: wrap;
-      direction: rtl;
-      margin: 18px 0;
-    }
+.time-box {
+  background: #344f68;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 10px;
+  min-width: 68px;
+}
 
-    .time-box {
-      background: #344f68;
-      color: white;
-      border-radius: 12px;
-      padding: 12px 10px;
-      min-width: 68px;
-    }
+.time-box span {
+  display: block;
+  font-size: 23px;
+  font-weight: bold;
+}
 
-    .time-box span {
-      display: block;
-      font-size: 23px;
-      font-weight: bold;
-    }
+.time-box small { font-size: 12px; }
 
-    .time-box small {
-      font-size: 12px;
-    }
+.footer {
+  color: #9b7135;
+  margin-top: 30px;
+  font-size: 17px;
+}
 
-    .footer {
-      color: #9b7135;
-      margin-top: 30px;
-      font-size: 17px;
-    }
-
-    @media (max-width: 400px) {
-      .names {
-        font-size: 23px;
-      }
-
-      .main-title {
-        font-size: 26px;
-      }
-
-      .time-box {
-        min-width: 60px;
-      }
-    }
-  </style>
+@media(max-width:400px) {
+  .names { font-size: 23px; }
+  .main-title { font-size: 26px; }
+  .time-box { min-width: 60px; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- موسيقى المقدمة -->
-  <audio id="introMusic" preload="auto">
-    <source src="قالب دعوه زواج جاهز.m4a" type="audio/mp4">
-  </audio>
+<audio id="introMusic" preload="auto">
+  <source src="قالب دعوه زواج جاهز.m4a" type="audio/mp4">
+</audio>
 
-  <!-- موسيقى الدعوة -->
-  <audio id="music" preload="auto" loop>
-    <source src="Wedding day. Ave Maria and Azan.m4a" type="audio/mp4">
-  </audio>
+<audio id="music" preload="auto" loop>
+  <source src="Wedding day. Ave Maria and Azan.m4a" type="audio/mp4">
+</audio>
 
-  <!-- المشهد السينمائي الافتتاحي -->
-  <section id="intro">
-    <h1>بكل الحب والفرح<br>ندعوكم لمشاركتنا فرحتنا 🤍</h1>
+<section id="intro">
+  <h1>بكل الحب والفرح<br>ندعوكم لمشاركتنا فرحتنا 🤍</h1>
+  <button id="startButton" onclick="startInvitation()">
+    ابدأوا دعوتنا 🤍
+  </button>
+</section>
 
-    <button id="startButton" onclick="startInvitation()">
-      ابدأوا دعوتنا 🤍
-    </button>
-  </section>
+<main id="invitation">
+  <div class="invitation-card">
 
-  <!-- محتوى الدعوة -->
-  <main id="invitation">
+    <div class="bismillah">بسم الله الرحمن الرحيم</div>
 
-    <div class="invitation-card">
+    <h1 class="main-title">دعوة خطوبة</h1>
 
-      <div class="bismillah">
-        بسم الله الرحمن الرحيم
-      </div>
-
-      <h1 class="main-title">دعوة خطوبة</h1>
-
-      <div class="names">
-        باسل جابر دعبول
-        <div class="heart">♥</div>
-        لين محمد عثمان
-      </div>
-
-      <div class="intro-text">
-        بكل الحب والفرح<br>
-        يسعدنا دعوتكم لمشاركتنا فرحة خطوبتنا
-      </div>
-
-      <div class="details">
-        <div><strong>اليوم:</strong> يوم الأربعاء</div>
-        <div><strong>التاريخ:</strong> 9 ديسمبر 2026</div>
-        <div><strong>الوقت:</strong> الساعة الثانية ظهراً</div>
-        <div><strong>المكان:</strong> اللاذقية – منتجع النبع السياحي</div>
-      </div>
-
-      <div class="note">
-        <strong>تنويه بكل محبة 🤍</strong><br>
-        نعتذر منكم، ونرجو أن تكون فرحتنا هذه للكبار فقط،
-        شاكرين محبتكم وتفهّمكم.
-      </div>
-
-      <div class="closing">
-        وجودكم بيننا أجمل هدية<br>
-        وبكم تكتمل فرحتنا
-      </div>
-
-      <img
-        class="invitation-image"
-        src="دعوة جديدة.png"
-        alt="دعوة خطوبة باسل ولين"
-      >
-
-      <div class="footer">
-        بكل الحب، باسل ولين 🤍
-      </div>
-
-      <h2 class="countdown-title">
-        بقي على فرحتنا
-      </h2>
-
-      <div class="countdown">
-        <div class="time-box">
-          <span id="days">0</span>
-          <small>يوم</small>
-        </div>
-
-        <div class="time-box">
-          <span id="hours">0</span>
-          <small>ساعة</small>
-        </div>
-
-        <div class="time-box">
-          <span id="minutes">0</span>
-          <small>دقيقة</small>
-        </div>
-
-        <div class="time-box">
-          <span id="seconds">0</span>
-          <small>ثانية</small>
-        </div>
-      </div>
-
+    <div class="names">
+      باسل جابر دعبول
+      <div class="heart">♥</div>
+      لين محمد عثمان
     </div>
-  </main>
 
-  <script>
-    const intro = document.getElementById("intro");
-    const invitation = document.getElementById("invitation");
-    const introMusic = document.getElementById("introMusic");
-    const music = document.getElementById("music");
-    const startButton = document.getElementById("startButton");
+    <div class="intro-text">
+      بكل الحب والفرح<br>
+      يسعدنا دعوتكم لمشاركتنا فرحة خطوبتنا
+    </div>
 
-    let started = false;
+    <!-- صورة الدعوة تظهر هنا في الأعلى -->
+    <img
+      class="invitation-image"
+      src="دعوة جديدة.png"
+      alt="دعوة خطوبة باسل ولين"
+    >
 
-    function startInvitation() {
-      if (started) return;
-      started = true;
+    <div class="details">
+      <div><strong>اليوم:</strong> يوم الأربعاء</div>
+      <div><strong>التاريخ:</strong> 9 ديسمبر 2026</div>
+      <div><strong>الوقت:</strong> الساعة الثانية ظهراً</div>
+      <div><strong>المكان:</strong> اللاذقية – منتجع النبع السياحي</div>
+    </div>
 
-      startButton.disabled = true;
-      startButton.textContent = "لحظات وتبدأ فرحتنا 🤍";
+    <div class="note">
+      <strong>تنويه بكل محبة 🤍</strong><br>
+      نعتذر منكم، ونرجو أن تكون فرحتنا هذه للكبار فقط،
+      شاكرين محبتكم وتفهّمكم.
+    </div>
 
-      introMusic.volume = 0.85;
+    <div class="closing">
+      وجودكم بيننا أجمل هدية<br>
+      وبكم تكتمل فرحتنا
+    </div>
 
-      const playPromise = introMusic.play();
+    <div class="footer">بكل الحب، باسل ولين 🤍</div>
 
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          showInvitation();
-        });
-      }
-    }
+    <h2 class="countdown-title">بقي على فرحتنا</h2>
 
-    function showInvitation() {
-      if (invitation.style.display === "block") return;
+    <div class="countdown">
+      <div class="time-box">
+        <span id="days">0</span><small>يوم</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">0</span><small>ساعة</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">0</span><small>دقيقة</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">0</span><small>ثانية</small>
+      </div>
+    </div>
 
-      intro.style.opacity = "0";
+  </div>
+</main>
 
-      setTimeout(() => {
-        intro.style.display = "none";
-        invitation.style.display = "block";
+<script>
+const intro = document.getElementById("intro");
+const invitation = document.getElementById("invitation");
+const introMusic = document.getElementById("introMusic");
+const music = document.getElementById("music");
+const startButton = document.getElementById("startButton");
 
-        music.volume = 0.8;
-        music.play().catch(() => {
-          // قد يمنع Safari تشغيل الصوت تلقائياً
-        });
+let started = false;
+let invitationShown = false;
 
-        window.scrollTo(0, 0);
-      }, 1500);
-    }
+function startInvitation() {
+  if (started) return;
+  started = true;
 
-    introMusic.addEventListener("ended", showInvitation);
+  startButton.disabled = true;
+  startButton.textContent = "لحظات وتبدأ فرحتنا 🤍";
 
-    introMusic.addEventListener("error", showInvitation);
+  // تهيئة الموسيقى الثانية أثناء ضغطة المستخدم
+  music.muted = true;
 
-    /* العد التنازلي */
-    const eventDate = new Date("2026-12-09T14:00:00+03:00").getTime();
+  music.play().then(() => {
+    music.pause();
+    music.currentTime = 0;
+    music.muted = false;
+  }).catch(() => {
+    music.muted = false;
+  });
 
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = eventDate - now;
+  // تشغيل موسيقى المقدمة
+  introMusic.volume = 0.85;
 
-      if (distance <= 0) {
-        document.getElementById("days").textContent = "0";
-        document.getElementById("hours").textContent = "0";
-        document.getElementById("minutes").textContent = "0";
-        document.getElementById("seconds").textContent = "0";
-        return;
-      }
+  introMusic.play().catch(() => {
+    showInvitation();
+  });
+}
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-      );
-      const minutes = Math.floor(
-        (distance % (1000 * 60 * 60)) / (1000 * 60)
-      );
-      const seconds = Math.floor(
-        (distance % (1000 * 60)) / 1000
-      );
+function showInvitation() {
+  if (invitationShown) return;
+  invitationShown = true;
 
-      document.getElementById("days").textContent = days;
-      document.getElementById("hours").textContent = hours;
-      document.getElementById("minutes").textContent = minutes;
-      document.getElementById("seconds").textContent = seconds;
-    }
+  intro.style.opacity = "0";
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
+  setTimeout(() => {
+    intro.style.display = "none";
+    invitation.style.display = "block";
+
+    music.muted = false;
+    music.volume = 0.8;
+    music.play().catch(() => {});
+
+    window.scrollTo(0, 0);
+  }, 1500);
+}
+
+introMusic.addEventListener("ended", showInvitation);
+introMusic.addEventListener("error", showInvitation);
+
+// العد التنازلي
+const eventDate = new Date("2026-12-09T14:00:00+03:00").getTime();
+
+function updateCountdown() {
+  const distance = eventDate - Date.now();
+
+  if (distance <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).textContent = "0";
+    });
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance % 86400000) / 3600000);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance % 3600000) / 60000);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance % 60000) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
 
 </body>
 </html>
