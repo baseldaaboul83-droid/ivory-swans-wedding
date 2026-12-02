@@ -7,8 +7,7 @@
 <title>خطوبة باسل ولين 🤍</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 * { box-sizing: border-box; }
@@ -22,73 +21,76 @@ body {
   text-align: center;
 }
 
-.screen {
+/* المشهد السينمائي الأول */
+.intro {
   min-height: 100vh;
+  width: 100%;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 22px;
-}
-
-.intro {
-  position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, #253e55, #776044);
+  background:
+    linear-gradient(to bottom, rgba(15,25,40,.08), rgba(15,25,40,.48)),
+    url("165E8295-2F47-4332-8ABB-58A89965251B.png")
+    center center / cover no-repeat;
   color: white;
-}
-
-.intro::before {
-  content: "🕊️ 🕊️ 🕊️ 🕊️ 🕊️";
-  position: absolute;
-  top: 12%;
-  left: 0;
-  width: 100%;
-  font-size: 35px;
-  letter-spacing: 12px;
-  animation: fly 7s ease-in-out infinite alternate;
-}
-
-@keyframes fly {
-  from { transform: translate(-20px, 10px); }
-  to { transform: translate(30px, -25px); }
 }
 
 .intro-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  padding: 25px;
   width: 100%;
   max-width: 500px;
+  animation: appear 2s ease;
 }
 
 .intro h1 {
   font-family: 'Amiri', serif;
-  font-size: 42px;
-  color: #f4d99e;
-  text-shadow: 0 0 20px #d8b978;
+  font-size: clamp(32px, 8vw, 48px);
+  color: #fff0cc;
+  text-shadow: 0 2px 15px #382817;
 }
 
 .intro p {
   font-size: 17px;
   line-height: 2;
+  text-shadow: 0 2px 8px #222;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 button {
   border: 1px solid #d6b36c;
-  background: linear-gradient(135deg, #d6b36c, #f1dfb5);
+  background: linear-gradient(135deg, #d6b36c, #f5e4bd);
   color: #49361e;
-  padding: 13px 28px;
+  padding: 13px 27px;
   border-radius: 40px;
   font-family: 'Cairo', sans-serif;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 5px 18px #0002;
-  margin-top: 15px;
+  box-shadow: 0 5px 20px #0003;
+  margin: 10px 5px;
 }
 
+button:active {
+  transform: scale(.97);
+}
+
+.skip {
+  background: rgba(255,255,255,.85);
+}
+
+/* بطاقة الدعوة */
 .invitation {
   display: none;
-  padding: 35px 16px;
+  padding: 30px 14px;
+  min-height: 100vh;
 }
 
 .card {
@@ -99,12 +101,9 @@ button {
   border: 2px solid #c5a66d;
   border-radius: 24px;
   box-shadow: 0 12px 35px #71552a22;
-  position: relative;
 }
 
-.card::before {
-  content: "✧ ❀ ✧";
-  display: block;
+.ornament {
   color: #b58a43;
   font-size: 25px;
   margin-bottom: 12px;
@@ -132,7 +131,6 @@ button {
   font-size: 35px;
   font-weight: bold;
   line-height: 1.7;
-  text-shadow: 0 1px 1px #c5a66d55;
 }
 
 .heart {
@@ -182,11 +180,16 @@ button {
   color: #344f68;
   font-size: 15px;
   font-weight: bold;
+  line-height: 2;
 }
 
 .countdown span {
   color: #9b7135;
   font-size: 21px;
+}
+
+#musicButton {
+  display: none;
 }
 
 @media (max-width: 420px) {
@@ -198,32 +201,41 @@ button {
 
 <body>
 
-<!-- المقدمة السينمائية -->
-<section class="screen intro" id="intro">
-  <div class="intro-content">
-    <h1>حكاية حب تبدأ بفرحة 🤍</h1>
-    <p>
-      لحظات من الحب والجمال<br>
-      ودعوة لمشاركتنا أجمل البدايات
-    </p>
-    <p>🕊️ 🕊️ 🕊️</p>
-    <button onclick="startInvitation()">ابدأوا المشهد 🤍</button>
-  </div>
-</section>
-
-<!-- موسيقى المقدمة -->
+<!-- موسيقى المشهد السينمائي الأول -->
 <audio id="introMusic" preload="auto">
   <source src="قالب دعوه زواج جاهز.m4a" type="audio/mp4">
 </audio>
 
-<!-- موسيقى الخطوبة بعد المقدمة -->
-<audio id="music" preload="auto">
+<!-- موسيقى الخطوبة الثانية -->
+<audio id="music" preload="auto" loop>
   <source src="Wedding day. Ave Maria and Azan.m4a" type="audio/mp4">
 </audio>
+
+<!-- شاشة المقدمة -->
+<section class="intro" id="intro">
+  <div class="intro-content">
+    <h1>حكاية حب تبدأ بفرحة 🤍</h1>
+    <p>
+      لحظات من الحب والجمال<br>
+      وبداية حكاية تجمع قلبين
+    </p>
+    <p>🕊️</p>
+    <button id="startButton" onclick="startScene()">
+      ابدأوا المشهد 🤍
+    </button>
+    <br>
+    <button class="skip" onclick="showInvitation()">
+      الانتقال إلى الدعوة
+    </button>
+    <p id="audioMessage" style="font-size:13px"></p>
+  </div>
+</section>
 
 <!-- تفاصيل الدعوة -->
 <section class="invitation" id="invitation">
   <div class="card">
+
+    <div class="ornament">✧ ❀ ✧</div>
 
     <img class="poster"
          src="دعوة جديدة.png"
@@ -264,37 +276,83 @@ button {
       بكل الحب، باسل ولين 🤍
     </div>
 
+    <button id="musicButton" onclick="playSecondMusic()">
+      تشغيل موسيقى الخطوبة 🎵
+    </button>
+
   </div>
 </section>
 
 <script>
-async function startInvitation() {
-  const intro = document.getElementById('intro');
-  const invitation = document.getElementById('invitation');
-  const introMusic = document.getElementById('introMusic');
-  const music = document.getElementById('music');
+const introMusic = document.getElementById('introMusic');
+const music = document.getElementById('music');
 
-  // تشغيل موسيقى المقدمة بعد لمسة الزائر
-  introMusic.volume = 0.8;
-  introMusic.play().catch(() => {});
+let sceneStarted = false;
 
-  intro.style.display = 'none';
-  invitation.style.display = 'block';
+async function startScene() {
+  if (sceneStarted) return;
+
+  sceneStarted = true;
+
+  const button = document.getElementById('startButton');
+  const message = document.getElementById('audioMessage');
+
+  button.disabled = true;
+  button.textContent = 'تبدأ حكايتنا... 🤍';
+
+  introMusic.volume = 0.85;
+
+  try {
+    await introMusic.play();
+    message.textContent = '🕊️ استمتعوا بالمشهد...';
+  } catch (error) {
+    message.textContent =
+      'تعذّر تشغيل الموسيقى. تأكد من وجود ملف الصوت في GitHub.';
+    button.disabled = false;
+    button.textContent = 'حاولوا تشغيل المشهد مجدداً';
+    sceneStarted = false;
+  }
+}
+
+/* الانتقال بعد انتهاء موسيقى المقدمة */
+introMusic.addEventListener('ended', function() {
+  showInvitation();
+});
+
+/* الانتقال للدعوة */
+function showInvitation() {
+  introMusic.pause();
+
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('invitation').style.display = 'block';
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  // إيقاف موسيقى المقدمة قبل تشغيل موسيقى الخطوبة
-  introMusic.pause();
-  introMusic.currentTime = 0;
-
-  // تشغيل موسيقى الخطوبة
-  music.volume = 0.7;
-  music.play().catch(() => {});
+  // نحاول تشغيل الموسيقى الثانية
+  playSecondMusic();
 }
 
+/* موسيقى الخطوبة */
+async function playSecondMusic() {
+  const button = document.getElementById('musicButton');
+
+  music.volume = 0.7;
+
+  try {
+    await music.play();
+    button.style.display = 'none';
+  } catch (error) {
+    button.style.display = 'inline-block';
+  }
+}
+
+/* العد التنازلي */
 function updateCountdown() {
-  const target = new Date('2026-12-09T14:00:00+03:00').getTime();
-  const now = new Date().getTime();
+  const target = new Date(
+    '2026-12-09T14:00:00+03:00'
+  ).getTime();
+
+  const now = Date.now();
   const diff = target - now;
   const element = document.getElementById('countdown');
 
@@ -303,9 +361,9 @@ function updateCountdown() {
     return;
   }
 
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff / 3600000) % 24);
+  const minutes = Math.floor((diff / 60000) % 60);
   const seconds = Math.floor((diff / 1000) % 60);
 
   element.innerHTML =
