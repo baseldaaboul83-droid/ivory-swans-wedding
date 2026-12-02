@@ -2,222 +2,228 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07172d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دعوة زفاف باسل ولين</title>
 
-  <title>دعوة زفاف باسل ولين</title>
+<style>
+* {
+  box-sizing: border-box;
+}
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #061629;
+}
 
-    html, body {
-      margin: 0;
-      min-height: 100%;
-      background: #07172d;
-    }
+body {
+  display: flex;
+  justify-content: center;
+  font-family: Tahoma, Arial, sans-serif;
+}
 
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: Tahoma, Arial, sans-serif;
-      color: #f6d79a;
-    }
+.invite {
+  position: relative;
+  width: min(100%, 540px);
+  overflow: hidden;
+}
 
-    .invitation {
-      width: min(100vw, 620px);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #07172d;
-    }
+.invite img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
-    .invite-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 100vh;
-      object-fit: contain;
-    }
+/* حركة الحمامات البيضاء */
+.birds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
 
-    .sound-button {
-      position: fixed;
-      z-index: 5;
-      bottom: 18px;
-      left: 18px;
-      border: 1px solid #f6d79a;
-      border-radius: 999px;
-      padding: 11px 16px;
-      color: #ffe6b5;
-      background: rgba(5,17,34,.9);
-      font-size: 14px;
-      cursor: pointer;
-    }
+.bird {
+  position: absolute;
+  left: -30%;
+  width: 22%;
+  opacity: 0;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
 
-    .start-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      text-align: center;
-      background: rgba(3,12,27,.92);
-    }
+.bird svg {
+  width: 100%;
+  height: auto;
+}
 
-    .start-card {
-      width: min(100%, 360px);
-      padding: 28px 22px;
-      border: 1px solid #f6d79a;
-      border-radius: 22px;
-      background: linear-gradient(145deg, #102846, #07172d);
-      box-shadow: 0 15px 55px rgba(0,0,0,.4);
-    }
+.bird path {
+  fill: #fffdf7;
+}
 
-    .start-card h1 {
-      margin: 0 0 12px;
-      font-size: 25px;
-    }
+.bird.one {
+  top: 17%;
+  animation: flyOne 6s ease-out .2s forwards;
+}
 
-    .start-card p {
-      margin: 0 0 22px;
-      line-height: 1.8;
-    }
+.bird.two {
+  top: 26%;
+  width: 16%;
+  animation: flyTwo 5.5s ease-in-out .6s forwards;
+}
 
-    .open-button {
-      border: 0;
-      border-radius: 999px;
-      padding: 13px 28px;
-      color: #102039;
-      background: #f3d092;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.bird.three {
+  top: 12%;
+  width: 13%;
+  animation: flyThree 5s ease-in-out 1s forwards;
+}
 
-    [hidden] {
-      display: none !important;
-    }
-  </style>
+@keyframes flyOne {
+  0% {
+    transform: translate(-5vw, 18px) scale(.7);
+    opacity: 0;
+  }
+  15% { opacity: .95; }
+  80% { opacity: .9; }
+  100% {
+    transform: translate(155vw, -65px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes flyTwo {
+  0% {
+    transform: translate(-8vw, 30px) scale(.8);
+    opacity: 0;
+  }
+  15% { opacity: .9; }
+  80% { opacity: .85; }
+  100% {
+    transform: translate(150vw, -35px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes flyThree {
+  0% {
+    transform: translate(-10vw, 5px) scale(.7);
+    opacity: 0;
+  }
+  18% { opacity: .9; }
+  82% { opacity: .8; }
+  100% {
+    transform: translate(145vw, -90px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.music-control {
+  position: fixed;
+  z-index: 5;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #e8cf9c;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: rgba(5,23,41,.92);
+  color: #ffe7b7;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird {
+    animation: none !important;
+    display: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <main class="invitation">
+<main class="invite">
 
-    <!-- صورة الدعوة -->
-    <img
-      class="invite-image"
-      src="دعوة جديدة.png"
-      alt="دعوة زفاف باسل ولين"
-    >
+  <!-- صورة الدعوة الأصلية -->
+  <img src="دعوة جديدة.png" alt="دعوة زفاف باسل ولين">
 
-    <!-- الموسيقى -->
-    <audio id="weddingMusic" preload="auto" loop>
-      <source
-        src="Wedding day. Ave Maria and Azan.m4a"
-        type="audio/mp4"
-      >
-    </audio>
+  <!-- الحمامات الطائرة -->
+  <div class="birds" aria-hidden="true">
 
-  </main>
-
-  <!-- شاشة فتح الدعوة -->
-  <section class="start-screen" id="startScreen">
-
-    <div class="start-card">
-
-      <h1>باسل &amp; لين</h1>
-
-      <p>
-        يسعدنا مشاركتكم فرحتنا
-        <br>
-        اضغط لفتح الدعوة والاستماع للموسيقى
-      </p>
-
-      <button class="open-button" id="openInvite">
-        فتح الدعوة
-      </button>
-
+    <div class="bird one">
+      <svg viewBox="0 0 180 90">
+        <path d="M8 48 Q34 17 62 34 Q78 42 91 55
+        Q105 25 134 19 Q119 43 111 57
+        Q143 39 172 48 Q143 57 119 67
+        Q92 79 70 61 Q48 75 25 65
+        Q42 60 52 52 Q30 58 8 48Z"/>
+      </svg>
     </div>
 
-  </section>
+    <div class="bird two">
+      <svg viewBox="0 0 180 90">
+        <path d="M8 48 Q34 17 62 34 Q78 42 91 55
+        Q105 25 134 19 Q119 43 111 57
+        Q143 39 172 48 Q143 57 119 67
+        Q92 79 70 61 Q48 75 25 65
+        Q42 60 52 52 Q30 58 8 48Z"/>
+      </svg>
+    </div>
 
-  <!-- زر التحكم بالموسيقى -->
-  <button
-    class="sound-button"
-    id="soundToggle"
-    hidden
-  >
-    إيقاف الموسيقى
-  </button>
+    <div class="bird three">
+      <svg viewBox="0 0 180 90">
+        <path d="M8 48 Q34 17 62 34 Q78 42 91 55
+        Q105 25 134 19 Q119 43 111 57
+        Q143 39 172 48 Q143 57 119 67
+        Q92 79 70 61 Q48 75 25 65
+        Q42 60 52 52 Q30 58 8 48Z"/>
+      </svg>
+    </div>
 
-  <script>
+  </div>
+</main>
 
-    const music = document.getElementById("weddingMusic");
+<!-- الموسيقى -->
+<audio id="music" loop preload="auto">
+  <source src="Wedding day. Ave Maria and Azan.m4a"
+          type="audio/mp4">
+</audio>
 
-    const startScreen =
-      document.getElementById("startScreen");
+<button class="music-control" id="musicBtn">
+  تشغيل الموسيقى
+</button>
 
-    const openButton =
-      document.getElementById("openInvite");
+<script>
+const music = document.getElementById('music');
+const btn = document.getElementById('musicBtn');
 
-    const soundToggle =
-      document.getElementById("soundToggle");
+/* محاولة تشغيل الموسيقى عند فتح الدعوة */
+window.addEventListener('load', async () => {
+  try {
+    await music.play();
+    btn.textContent = 'إيقاف الموسيقى';
+  } catch (error) {
+    btn.textContent = 'تشغيل الموسيقى';
+  }
+});
 
-    // تشغيل الموسيقى
-    async function startMusic() {
-
-      try {
-
-        await music.play();
-
-        soundToggle.textContent = "إيقاف الموسيقى";
-
-        soundToggle.hidden = false;
-
-        startScreen.hidden = true;
-
-      } catch (error) {
-
-        // إذا منع المتصفح التشغيل التلقائي
-        // يظهر زر فتح الدعوة
-
-        startScreen.hidden = false;
-
-      }
-
+/* زر تشغيل وإيقاف الموسيقى */
+btn.addEventListener('click', async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      btn.textContent = 'إيقاف الموسيقى';
+    } catch (error) {
+      btn.textContent = 'تعذر التشغيل';
     }
-
-    // فتح الدعوة وتشغيل الموسيقى
-    openButton.addEventListener("click", startMusic);
-
-    // إيقاف وتشغيل الموسيقى
-    soundToggle.addEventListener("click", async () => {
-
-      if (music.paused) {
-
-        await startMusic();
-
-      } else {
-
-        music.pause();
-
-        soundToggle.textContent = "تشغيل الموسيقى";
-
-      }
-
-    });
-
-    // محاولة التشغيل عند فتح الصفحة
-    window.addEventListener("load", startMusic);
-
-  </script>
+  } else {
+    music.pause();
+    btn.textContent = 'تشغيل الموسيقى';
+  }
+});
+</script>
 
 </body>
 </html>
