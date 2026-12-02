@@ -10,7 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -21,29 +23,27 @@ body {
   text-align: center;
 }
 
-/* المشهد السينمائي الأول */
+/* المقدمة السينمائية */
 .intro {
   min-height: 100vh;
   width: 100%;
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
   overflow: hidden;
   background:
-    linear-gradient(to bottom, rgba(15,25,40,.08), rgba(15,25,40,.48)),
+    linear-gradient(to bottom, rgba(15,25,40,.08), rgba(15,25,40,.42)),
     url("165E8295-2F47-4332-8ABB-58A89965251B.png")
     center center / cover no-repeat;
   color: white;
+  animation: opening 2s ease;
 }
 
 .intro-content {
-  position: relative;
-  z-index: 2;
   padding: 25px;
-  width: 100%;
   max-width: 500px;
-  animation: appear 2s ease;
+  animation: appear 2.5s ease;
 }
 
 .intro h1 {
@@ -60,30 +60,19 @@ body {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-button {
-  border: 1px solid #d6b36c;
-  background: linear-gradient(135deg, #d6b36c, #f5e4bd);
-  color: #49361e;
-  padding: 13px 27px;
-  border-radius: 40px;
-  font-family: 'Cairo', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 5px 20px #0003;
-  margin: 10px 5px;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-.skip {
-  background: rgba(255,255,255,.85);
+@keyframes opening {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* بطاقة الدعوة */
@@ -188,30 +177,31 @@ button:active {
   font-size: 21px;
 }
 
-#musicButton {
-  display: none;
-}
-
 @media (max-width: 420px) {
-  .names { font-size: 29px; }
-  .card { padding: 22px 14px; }
+  .names {
+    font-size: 29px;
+  }
+
+  .card {
+    padding: 22px 14px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- موسيقى المشهد السينمائي الأول -->
+<!-- موسيقى المقدمة السينمائية -->
 <audio id="introMusic" preload="auto">
   <source src="قالب دعوه زواج جاهز.m4a" type="audio/mp4">
 </audio>
 
-<!-- موسيقى الخطوبة الثانية -->
+<!-- موسيقى الخطوبة -->
 <audio id="music" preload="auto" loop>
   <source src="Wedding day. Ave Maria and Azan.m4a" type="audio/mp4">
 </audio>
 
-<!-- شاشة المقدمة -->
+<!-- المشهد الأول -->
 <section class="intro" id="intro">
   <div class="intro-content">
     <h1>حكاية حب تبدأ بفرحة 🤍</h1>
@@ -220,26 +210,20 @@ button:active {
       وبداية حكاية تجمع قلبين
     </p>
     <p>🕊️</p>
-    <button id="startButton" onclick="startScene()">
-      ابدأوا المشهد 🤍
-    </button>
-    <br>
-    <button class="skip" onclick="showInvitation()">
-      الانتقال إلى الدعوة
-    </button>
-    <p id="audioMessage" style="font-size:13px"></p>
   </div>
 </section>
 
-<!-- تفاصيل الدعوة -->
+<!-- الدعوة -->
 <section class="invitation" id="invitation">
   <div class="card">
 
     <div class="ornament">✧ ❀ ✧</div>
 
-    <img class="poster"
-         src="دعوة جديدة.png"
-         alt="دعوة خطوبة باسل ولين">
+    <img
+      class="poster"
+      src="دعوة جديدة.png"
+      alt="دعوة خطوبة باسل ولين"
+    >
 
     <div class="small-title">بسم الله الرحمن الرحيم</div>
     <div class="small-title">دعوة خطوبة</div>
@@ -265,6 +249,7 @@ button:active {
     </div>
 
     <div class="note-title">تنويه بكل محبة 🤍</div>
+
     <p class="note">
       نعتذر منكم، ونرجو أن تكون فرحتنا هذه للكبار فقط،
       شاكرين محبتكم وتفهّمكم.
@@ -276,10 +261,6 @@ button:active {
       بكل الحب، باسل ولين 🤍
     </div>
 
-    <button id="musicButton" onclick="playSecondMusic()">
-      تشغيل موسيقى الخطوبة 🎵
-    </button>
-
   </div>
 </section>
 
@@ -287,64 +268,40 @@ button:active {
 const introMusic = document.getElementById('introMusic');
 const music = document.getElementById('music');
 
-let sceneStarted = false;
+let invitationShown = false;
 
-async function startScene() {
-  if (sceneStarted) return;
-
-  sceneStarted = true;
-
-  const button = document.getElementById('startButton');
-  const message = document.getElementById('audioMessage');
-
-  button.disabled = true;
-  button.textContent = 'تبدأ حكايتنا... 🤍';
-
-  introMusic.volume = 0.85;
-
-  try {
-    await introMusic.play();
-    message.textContent = '🕊️ استمتعوا بالمشهد...';
-  } catch (error) {
-    message.textContent =
-      'تعذّر تشغيل الموسيقى. تأكد من وجود ملف الصوت في GitHub.';
-    button.disabled = false;
-    button.textContent = 'حاولوا تشغيل المشهد مجدداً';
-    sceneStarted = false;
-  }
-}
-
-/* الانتقال بعد انتهاء موسيقى المقدمة */
-introMusic.addEventListener('ended', function() {
-  showInvitation();
-});
-
-/* الانتقال للدعوة */
+/* الانتقال إلى الدعوة */
 function showInvitation() {
+  if (invitationShown) return;
+
+  invitationShown = true;
+
   introMusic.pause();
 
   document.getElementById('intro').style.display = 'none';
   document.getElementById('invitation').style.display = 'block';
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 
-  // نحاول تشغيل الموسيقى الثانية
-  playSecondMusic();
-}
-
-/* موسيقى الخطوبة */
-async function playSecondMusic() {
-  const button = document.getElementById('musicButton');
-
+  // محاولة تشغيل موسيقى الخطوبة
   music.volume = 0.7;
-
-  try {
-    await music.play();
-    button.style.display = 'none';
-  } catch (error) {
-    button.style.display = 'inline-block';
-  }
+  music.play().catch(() => {
+    // قد يمنع Safari التشغيل التلقائي
+  });
 }
+
+/* الانتقال عند انتهاء موسيقى المقدمة */
+introMusic.addEventListener('ended', showInvitation);
+
+/* محاولة تشغيل موسيقى المقدمة عند فتح الموقع */
+window.addEventListener('load', function() {
+  introMusic.volume = 0.85;
+
+  introMusic.play().catch(() => {
+    // Safari قد يمنع التشغيل التلقائي بالصوت
+    // تبقى صورة المقدمة ظاهرة
+  });
+});
 
 /* العد التنازلي */
 function updateCountdown() {
@@ -354,6 +311,7 @@ function updateCountdown() {
 
   const now = Date.now();
   const diff = target - now;
+
   const element = document.getElementById('countdown');
 
   if (diff <= 0) {
