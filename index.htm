@@ -4,225 +4,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دعوة زفاف باسل ولين</title>
+<title>خطوبة باسل ولين 🤍</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: #061629;
-}
+* { box-sizing: border-box; }
 
 body {
-  display: flex;
-  justify-content: center;
+  margin: 0;
+  padding: 20px 12px;
+  min-height: 100vh;
+  background: linear-gradient(145deg,#f8f1e6,#e7edf0);
+  color: #80643a;
   font-family: Tahoma, Arial, sans-serif;
+  text-align: center;
 }
 
-.invite {
-  position: relative;
-  width: min(100%, 540px);
+.card {
+  max-width: 520px;
+  margin: auto;
+  padding: 18px;
+  background: #fffdf8;
+  border: 2px solid #c6a66a;
+  border-radius: 22px;
+  box-shadow: 0 8px 28px #80643a22;
   overflow: hidden;
 }
 
-.invite img {
+.poster {
+  width: 100%;
   display: block;
-  width: 100%;
-  height: auto;
+  border-radius: 14px;
+  margin-bottom: 18px;
 }
 
-/* حركة الحمامات البيضاء */
-.birds {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.bird {
-  position: absolute;
-  left: -30%;
-  width: 22%;
-  opacity: 0;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
-}
-
-.bird svg {
-  width: 100%;
-  height: auto;
-}
-
-.bird path {
-  fill: #fffdf7;
-}
-
-.bird.one {
-  top: 17%;
-  animation: flyOne 6s ease-out .2s forwards;
-}
-
-.bird.two {
-  top: 26%;
-  width: 16%;
-  animation: flyTwo 5.5s ease-in-out .6s forwards;
-}
-
-.bird.three {
-  top: 12%;
-  width: 13%;
-  animation: flyThree 5s ease-in-out 1s forwards;
-}
-
-@keyframes flyOne {
-  0% {
-    transform: translate(-5vw, 18px) scale(.7);
-    opacity: 0;
-  }
-  15% { opacity: .95; }
-  80% { opacity: .9; }
-  100% {
-    transform: translate(155vw, -65px) scale(1.1);
-    opacity: 0;
-  }
-}
-
-@keyframes flyTwo {
-  0% {
-    transform: translate(-8vw, 30px) scale(.8);
-    opacity: 0;
-  }
-  15% { opacity: .9; }
-  80% { opacity: .85; }
-  100% {
-    transform: translate(150vw, -35px) scale(1.1);
-    opacity: 0;
-  }
-}
-
-@keyframes flyThree {
-  0% {
-    transform: translate(-10vw, 5px) scale(.7);
-    opacity: 0;
-  }
-  18% { opacity: .9; }
-  82% { opacity: .8; }
-  100% {
-    transform: translate(145vw, -90px) scale(1.1);
-    opacity: 0;
-  }
-}
-
-.music-control {
-  position: fixed;
-  z-index: 5;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 1px solid #e8cf9c;
-  border-radius: 999px;
-  padding: 10px 18px;
-  background: rgba(5,23,41,.92);
-  color: #ffe7b7;
-  font-size: 14px;
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 26px;
+  color: white;
+  background: linear-gradient(135deg,#c6a66a,#96703b);
+  font-size: 18px;
+  font-family: inherit;
   cursor: pointer;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bird {
-    animation: none !important;
-    display: none;
-  }
+.details {
+  display: none;
+  animation: fade 1.2s ease;
+}
+
+.details.show { display: block; }
+
+h1 {
+  color: #a17b40;
+  font-size: 29px;
+}
+
+.names {
+  font-size: 26px;
+  line-height: 1.9;
+  font-weight: bold;
+  color: #98733e;
+  margin: 16px 0;
+}
+
+p {
+  font-size: 17px;
+  line-height: 2;
+  margin: 7px 0;
+}
+
+.info {
+  margin: 20px 0;
+  padding: 14px 5px;
+  border-top: 1px solid #d5bd91;
+  border-bottom: 1px solid #d5bd91;
+}
+
+.note {
+  padding: 15px;
+  margin: 20px 0;
+  background: #f5efe5;
+  border: 1px solid #d4bd91;
+  border-radius: 14px;
+}
+
+.note strong { color: #a17b40; }
+
+.countdown {
+  margin: 22px 0;
+  padding: 15px 8px;
+  background: #f7f1e7;
+  border-radius: 15px;
+}
+
+.countdown-title {
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.counter {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.unit {
+  min-width: 65px;
+  padding: 10px 5px;
+  background: #fffdf8;
+  border: 1px solid #d4bd91;
+  border-radius: 10px;
+}
+
+.unit b {
+  display: block;
+  font-size: 22px;
+  color: #98733e;
+}
+
+.unit small { font-size: 12px; }
+
+#status {
+  font-size: 14px;
+  color: #98733e;
+  margin-top: 12px;
+}
+
+.dove {
+  position: fixed;
+  z-index: 5;
+  top: 20%;
+  font-size: 35px;
+  pointer-events: none;
+  animation: fly 5s linear forwards;
+}
+
+@keyframes fly {
+  from { transform: translateX(110vw) translateY(0) rotate(-8deg); }
+  to { transform: translateX(-120vw) translateY(-100px) rotate(12deg); }
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 </style>
 </head>
 
 <body>
 
-<main class="invite">
+<div class="card">
 
-  <!-- صورة الدعوة الأصلية -->
-  <img src="دعوة جديدة.png" alt="دعوة زفاف باسل ولين">
+  <img class="poster"
+       src="دعوة جديدة.png"
+       alt="دعوة خطوبة باسل ولين">
 
-  <!-- الحمامات الطائرة -->
-  <div class="birds" aria-hidden="true">
+  <button id="openButton" onclick="openInvitation()">
+    افتحوا دعوتنا 🤍
+  </button>
 
-    <div class="bird one">
-      <svg viewBox="0 0 180 90">
-        <path d="M8 48 Q34 17 62 34 Q78 42 91 55
-        Q105 25 134 19 Q119 43 111 57
-        Q143 39 172 48 Q143 57 119 67
-        Q92 79 70 61 Q48 75 25 65
-        Q42 60 52 52 Q30 58 8 48Z"/>
-      </svg>
+  <div class="details" id="details">
+
+    <h1>دعوة خطوبة</h1>
+
+    <p>بسم الله الرحمن الرحيم</p>
+
+    <div class="names">
+      باسل جابر دعبول<br>
+      لين محمد عثمان
     </div>
 
-    <div class="bird two">
-      <svg viewBox="0 0 180 90">
-        <path d="M8 48 Q34 17 62 34 Q78 42 91 55
-        Q105 25 134 19 Q119 43 111 57
-        Q143 39 172 48 Q143 57 119 67
-        Q92 79 70 61 Q48 75 25 65
-        Q42 60 52 52 Q30 58 8 48Z"/>
-      </svg>
+    <p>بكل الحب والفرح</p>
+    <p>يسعدنا دعوتكم لمشاركتنا فرحة خطوبتنا</p>
+
+    <div class="info">
+      <p><b>اليوم:</b> يوم الأربعاء</p>
+      <p><b>التاريخ:</b> 9 ديسمبر 2026</p>
+      <p><b>الوقت:</b> الساعة الثانية ظهراً</p>
+      <p><b>المكان:</b> اللاذقية – منتجع النبع السياحي</p>
     </div>
 
-    <div class="bird three">
-      <svg viewBox="0 0 180 90">
-        <path d="M8 48 Q34 17 62 34 Q78 42 91 55
-        Q105 25 134 19 Q119 43 111 57
-        Q143 39 172 48 Q143 57 119 67
-        Q92 79 70 61 Q48 75 25 65
-        Q42 60 52 52 Q30 58 8 48Z"/>
-      </svg>
+    <div class="note">
+      <strong>تنويه بكل محبة 🤍</strong>
+      <p>
+        نعتذر منكم، ونرجو أن تكون فرحتنا هذه للكبار فقط،
+        شاكرين محبتكم وتفهّمكم.
+      </p>
     </div>
+
+    <div class="countdown">
+      <div class="countdown-title">الوقت المتبقي حتى فرحتنا 🤍</div>
+      <div class="counter">
+        <div class="unit"><b id="days">0</b><small>يوم</small></div>
+        <div class="unit"><b id="hours">0</b><small>ساعة</small></div>
+        <div class="unit"><b id="minutes">0</b><small>دقيقة</small></div>
+        <div class="unit"><b id="seconds">0</b><small>ثانية</small></div>
+      </div>
+    </div>
+
+    <p>وجودكم بيننا أجمل هدية</p>
+    <p>وبكم تكتمل فرحتنا</p>
+    <p><b>بكل الحب، باسل ولين</b></p>
+
+    <p id="status"></p>
 
   </div>
-</main>
+</div>
 
-<!-- الموسيقى -->
-<audio id="music" loop preload="auto">
-  <source src="Wedding day. Ave Maria and Azan.m4a"
-          type="audio/mp4">
+<audio id="music" preload="auto">
+  <source src="Wedding day. Ave Maria and Azan.m4a" type="audio/mp4">
 </audio>
 
-<button class="music-control" id="musicBtn">
-  تشغيل الموسيقى
-</button>
-
 <script>
-const music = document.getElementById('music');
-const btn = document.getElementById('musicBtn');
+function flyDoves() {
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      const dove = document.createElement('div');
+      dove.className = 'dove';
+      dove.textContent = '🕊️';
+      dove.style.top = (15 + Math.random() * 45) + '%';
+      document.body.appendChild(dove);
+      setTimeout(() => dove.remove(), 5200);
+    }, i * 500);
+  }
+}
 
-/* محاولة تشغيل الموسيقى عند فتح الدعوة */
-window.addEventListener('load', async () => {
+async function openInvitation() {
+  document.getElementById('details').classList.add('show');
+  document.getElementById('openButton').style.display = 'none';
+
+  flyDoves();
+
+  const music = document.getElementById('music');
+  const status = document.getElementById('status');
+
   try {
     await music.play();
-    btn.textContent = 'إيقاف الموسيقى';
+    status.textContent = '♫ الموسيقى تعمل';
   } catch (error) {
-    btn.textContent = 'تشغيل الموسيقى';
+    status.textContent = 'يمكنك تشغيل الموسيقى من جهازك';
   }
-});
+}
 
-/* زر تشغيل وإيقاف الموسيقى */
-btn.addEventListener('click', async () => {
-  if (music.paused) {
-    try {
-      await music.play();
-      btn.textContent = 'إيقاف الموسيقى';
-    } catch (error) {
-      btn.textContent = 'تعذر التشغيل';
-    }
-  } else {
-    music.pause();
-    btn.textContent = 'تشغيل الموسيقى';
+function updateCountdown() {
+  const target = new Date('2026-12-09T14:00:00+03:00').getTime();
+  const now = Date.now();
+  const distance = target - now;
+
+  if (distance <= 0) {
+    document.querySelector('.countdown-title').textContent =
+      'أجمل لحظاتنا بدأت 🤍';
+    document.querySelector('.counter').style.display = 'none';
+    return;
   }
-});
+
+  document.getElementById('days').textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById('hours').textContent =
+    Math.floor((distance % 86400000) / 3600000);
+
+  document.getElementById('minutes').textContent =
+    Math.floor((distance % 3600000) / 60000);
+
+  document.getElementById('seconds').textContent =
+    Math.floor((distance % 60000) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 
 </body>
